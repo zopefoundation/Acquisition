@@ -16,6 +16,7 @@
 
 import gc
 import operator
+import pathlib
 import sys
 import unittest
 from doctest import DocFileSuite
@@ -36,6 +37,9 @@ from Acquisition import aq_inContextOf
 from Acquisition import aq_inner
 from Acquisition import aq_parent
 from Acquisition import aq_self
+
+
+ACQUISITION_FILE = pathlib.Path(Acquisition.__file__)
 
 
 def unicode(self):
@@ -3319,6 +3323,24 @@ class TestCompilation(unittest.TestCase):
             self.assertEqual(Explicit, cExplicit)
         else:
             self.assertNotEqual(Explicit, cExplicit)
+
+
+class Test_get_include(unittest.TestCase):
+
+    @staticmethod
+    def test_bare_path():
+        found = Acquisition.get_include()
+
+        assert found == str(ACQUISITION_FILE.parent.parent)
+
+    @staticmethod
+    def test_ExtensionClass_h():
+        found = Acquisition.get_include()
+
+        found_path = pathlib.Path(found)
+        Acquisition_h = found_path / "Acquisition" / "Acquisition.h"
+
+        assert Acquisition_h.is_file()
 
 
 def test_suite():

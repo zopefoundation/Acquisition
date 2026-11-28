@@ -6,7 +6,7 @@ Change log
 
 - ``Acqusition.get_include`` returns the path to be added to the C include
   path when including header files in downstream C extensions, e.g. via
-  ``#include "Acqusition/Acqusition.h"``.
+  ``#include "Acquisition/Acquisition.h"``.
 
 
 6.4 (2026-10-19)

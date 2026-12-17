@@ -4,7 +4,9 @@ Change log
 6.5 (unreleased)
 ----------------
 
-- Nothing changed yet.
+- ``Acquisition.get_include`` returns the path to be added to the C include
+  path when including header files in downstream C extensions, e.g. via
+  ``#include "Acquisition/Acquisition.h"``.
 
 
 6.4 (2026-10-19)
